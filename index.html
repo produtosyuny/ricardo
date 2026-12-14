@@ -106,6 +106,40 @@ nav.top.solid .logo span{color:var(--ouro)}
 </div></section>
 
 <style>
+.hist{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 32px}
+.hist .h2{max-width:none;font-size:clamp(32px,3.4vw,50px)}
+.hist .kicker{margin-bottom:12px}
+.hist .topo-h{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between}
+.hist .topo-h .lead{margin:0;max-width:36ch;font-size:17px}
+.obras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.ob .ft{position:relative;height:clamp(260px,calc(100svh - 470px),600px);overflow:hidden;background:var(--tinta)}
+.ob .ft img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ob:hover .ft img{transform:scale(1.04)}
+.ob .ft .nome{position:absolute;inset:auto 0 0 0;padding:20px;font-family:var(--h);font-weight:300;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.04em;line-height:1;color:var(--areia)}
+.ob .ft .nome small{display:block;font-family:'DM Sans';font-size:13px;letter-spacing:0;color:var(--ouro2);margin-top:8px}
+.ob .ft.sem{display:flex;align-items:flex-end;background:linear-gradient(180deg,#2a2520,#1a1612)}
+.ob .ft.sem::before{content:"";position:absolute;left:50%;top:14%;width:34%;height:58%;transform:translateX(-50%);border:1px solid rgba(201,169,110,.35);border-bottom:0;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(201,169,110,.18) 22px 23px)}
+.ob .ft:not(.sem)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,12,10,.78))}
+.ob .ft .nome{z-index:1}
+.ob p{margin:12px 0 0;font-size:14px;color:var(--cinza);line-height:1.45}
+.ob p b{display:block;color:var(--tinta);font-weight:600;font-size:15px;margin-bottom:2px}
+@media(max-width:900px){.obras{grid-template-columns:repeat(2,minmax(0,1fr))}.ob .ft{height:clamp(260px,62vw,420px)}.hist{min-height:0}}
+</style>
+<section class="band alt hist" id="historico"><div class="wrap">
+<div class="topo-h">
+<div><p class="kicker rv">Nossa história</p>
+<h2 class="h2 rv d1">Endereços que viraram <b>referência.</b></h2></div>
+<p class="lead rv d2">Alguns projetos que a Yuny já entregou em São Paulo, sozinha e com grandes parceiros.</p>
+</div>
+<div class="obras">
+<div class="ob rv"><div class="ft"><img src="img/infinity-tower.jpg" alt="Infinity Tower" loading="lazy" style="object-position:50% 20%"><span class="nome">Infinity Tower<small>Faria Lima · corporativo</small></span></div><p><b>Projeto KPF, LEED Gold</b>Com a GTIS Partners. Entregue em 2012.</p></div>
+<div class="ob rv d1"><div class="ft"><img src="img/106-serido.jpg" alt="106 Seridó" loading="lazy" style="object-position:50% 40%"><span class="nome">106 Seridó<small>Jardim Europa · 405 m²</small></span></div><p><b>Valorização comprovada</b>m² de menos de R$ 10 mil no lançamento para R$ 100 mil em 2026.</p></div>
+<div class="ob rv d2"><div class="ft"><img src="img/grand-habitarte.jpg" alt="Grand Habitarte" loading="lazy" style="object-position:50% 20%"><span class="nome">Grand Habitarte<small>Brooklin · 2 torres</small></span></div><p><b>131 a 158 m², 2 a 4 suítes</b>Com a Stan, no coração do Brooklin.</p></div>
+<div class="ob rv d3"><div class="ft"><img src="img/1125-joaquim.jpg" alt="1125 Joaquim" loading="lazy"><span class="nome">1125 Joaquim<small>Itaim Bibi</small></span></div><p><b>Perkins&amp;Will</b>Com a Sequóia, a uma quadra da Faria Lima.</p></div>
+</div>
+</div></section>
+
+<style>
 .mapa{margin-top:64px;border-top:1px solid var(--tinta)}
 .bairro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--linha);align-items:baseline}
 .bairro h3{font-size:clamp(22px,2.4vw,30px);font-weight:500}
@@ -469,7 +503,7 @@ function rolar(){pend=false;const y=scrollY,h=document.documentElement.scrollHei
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(rolar)}},{passive:true});rolar();
 
 /* Modo apresentação: setas, PageDown e espaço vão de seção em seção */
-const paradas=['#inicio','#yuny','#portfolio','#lancamentos > section:nth-child(1)','#lancamentos > section:nth-child(2)','#campanha','#produtos','#investimento','#lojas','#comissao','#parceria','#proximos','#contato'].map(s=>document.querySelector(s));
+const paradas=['#inicio','#yuny','#historico','#portfolio','#lancamentos > section:nth-child(1)','#lancamentos > section:nth-child(2)','#campanha','#produtos','#investimento','#lojas','#comissao','#parceria','#proximos','#contato'].map(s=>document.querySelector(s));
 addEventListener('keydown',e=>{if(e.target.closest('.cb2'))return;
   const fw=['ArrowDown','ArrowRight','PageDown',' '].includes(e.key),bk=['ArrowUp','ArrowLeft','PageUp'].includes(e.key);if(!fw&&!bk)return;
   e.preventDefault();const tops=paradas.map(s=>s.getBoundingClientRect().top);
