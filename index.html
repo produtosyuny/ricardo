@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuny Parcerias — Apresentação</title>
+<meta name="claude:search" content="Página de apresentação institucional em rolagem da Yuny Parcerias para imobiliárias parceiras. Mostra a incorporadora, os lançamentos, a campanha do mês, os produtos à venda, a comissão e os próximos passos, com seções que aparecem conforme se rola. Visual sóbrio em off-white, quase preto e bronze, com fotos grandes dos empreendimentos. Funciona como um site de apresentação ou deck em scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Yuny: papel #f7f4f0, tinta #1a1612, bronze #a07840. Mesma paleta nos dois temas (é a marca). */
+:root{color-scheme:light;--papel:#f7f4f0;--papel2:#eeebe6;--tinta:#1a1612;--tinta2:#2a2520;--ouro:#a07840;--ouro2:#c9a96e;--cinza:#6b6560;--areia:#f5f0eb;--linha:#e0dbd4;--h:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);font-weight:300;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h1 b,h2 b{font-weight:700}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.band{padding:clamp(88px,12vw,160px) 0}
+.dark{background:var(--tinta);color:var(--areia)}
+.alt{background:var(--papel2)}
+.kicker{font-size:14px;font-weight:500;color:var(--ouro);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.dark .kicker{color:var(--ouro2)}
+.h2{font-size:clamp(34px,5vw,60px);max-width:21ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--cinza);max-width:58ch;margin:22px 0 0;font-weight:300}
+.dark .lead{color:#c9c0b5}
+.rv{opacity:0;transform:translate3d(0,36px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,color .4s;color:var(--areia)}
+nav.top.solid{background:#f7f4f0;color:var(--tinta);box-shadow:0 1px 0 var(--linha)}
+nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;text-decoration:none;color:inherit}
+.logo img{height:26px;width:auto;transition:filter .4s}
+nav.top.solid .logo img{filter:brightness(0) saturate(100%) invert(8%) sepia(9%) saturate(1200%) hue-rotate(350deg)}
+.logo span{font-family:'DM Sans';font-weight:400;font-size:13px;letter-spacing:0;color:var(--ouro2);margin-left:8px}
+nav.top.solid .logo span{color:var(--ouro)}
+.links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{color:inherit;text-decoration:none;font-size:14px;padding:10px 12px;opacity:.75;white-space:nowrap;border-radius:2px}
+.links a:hover,.links a.on{opacity:1}
+.links a.on{box-shadow:inset 0 -2px 0 var(--ouro2)}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ouro);width:0}
+@media(max-width:860px){.links{display:none}}
+</style>
+<nav class="top" id="nav"><div class="wrap">
+<a class="logo" href="#inicio"><img src="img/yuny-branco.png" alt="Yuny"><span>Parcerias</span></a>
+<div class="links" id="links">
+<a href="#yuny">A Yuny</a><a href="#lancamentos">Lançamentos</a><a href="#campanha">Campanha</a><a href="#produtos">Produtos</a><a href="#comissao">Comissão</a><a href="#parceria">Parceria</a><a href="#proximos">Próximos passos</a>
+</div></div><div class="bar" id="bar"></div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--areia);overflow:hidden;background:var(--tinta)}
+.hero img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:center 30%;animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.35) 0%,rgba(14,12,10,.2) 35%,rgba(14,12,10,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(56px,9vh,110px)}
+.hero h1{font-size:clamp(46px,7.6vw,108px);max-width:13ch;animation:up 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero .para{font-size:15px;color:var(--ouro2);margin:0 0 22px;animation:up 1s .1s both}
+.hero .lead{color:#ddd4c8;animation:up 1.2s .45s both}
+.hero .quem{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font-size:14px;color:#b8afa4;animation:up 1.2s .6s both}
+.hero .quem b{color:var(--areia);font-weight:500}
+.desce{position:absolute;right:24px;bottom:40px;z-index:1;font-size:13px;color:#b8afa4;writing-mode:vertical-rl;letter-spacing:.08em}
+.desce::after{content:"";display:block;width:1px;height:56px;background:var(--ouro2);margin:12px auto 0;animation:pulse 2s infinite}
+@keyframes zoom{from{transform:scale(1.12)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<header class="hero" id="inicio">
+<img id="heroimg" src="img/quaddra-jesuino.jpg" alt="Quaddra Jesuíno, Itaim Bibi">
+<div class="wrap">
+<p class="para">Apresentação para <span id="imob">imobiliária parceira</span> · 15 de dezembro de 2026</p>
+<h1>Alto padrão, <b>medido em qualidade de vida.</b></h1>
+<p class="lead">Portfólio, oportunidades de dezembro e como vender Yuny junto com o time de Parcerias.</p>
+<div class="quem"><span><b>Rogerio Castro</b> · Superintendente de Parcerias</span><span><b>Ricardo Oliveira</b> · Gerente de Parcerias</span></div>
+</div>
+<span class="desce">role para conhecer</span>
+</header>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid #3a332b}
+.num{padding:32px 28px 8px 0}
+.num + .num{padding-left:28px;border-left:1px solid #3a332b}
+.num strong{display:block;font-family:var(--h);font-weight:300;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.05em;color:var(--ouro2)}
+.num span{display:block;font-family:var(--h);font-weight:600;font-size:19px;margin-top:14px}
+.num small{display:block;color:#a89f94;font-size:15px;margin-top:6px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(3){padding-left:0;border-left:0}.num{border-bottom:1px solid #3a332b;padding-bottom:28px}}
+</style>
+<section class="band dark" id="yuny"><div class="wrap">
+<p class="kicker rv">A Yuny</p>
+<h2 class="h2 rv d1">Há 30 anos transformando <b>endereços em legados.</b></h2>
+<p class="lead rv d2">Incorporadora paulistana de alto padrão, com produtos nos bairros mais desejados de São Paulo e um canal inteiro dedicado a corretores e imobiliárias.</p>
+<div class="nums">
+<div class="num rv"><strong data-n="30">0</strong><span>anos de história</span><small>Completados em 2026</small></div>
+<div class="num rv d1"><strong data-n="6">0</strong><span>bairros</span><small>Do Itaim à Vila Andrade</small></div>
+<div class="num rv d2"><strong data-n="9">0</strong><span>produtos à venda</span><small>Do lançamento ao pronto</small></div>
+<div class="num rv d3"><strong data-n="15">0</strong><span>lojas</span><small>Em 9 empreendimentos</small></div>
+</div>
+</div></section>
+
+<style>
+.mapa{margin-top:64px;border-top:1px solid var(--tinta)}
+.bairro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.bairro h3{font-size:clamp(22px,2.4vw,30px);font-weight:500}
+.bairro .p{display:flex;flex-wrap:wrap;gap:8px}
+.bairro .p span{font-size:15px;padding:6px 14px;border:1px solid var(--linha);background:#fbf9f6}
+.bairro .perfil{font-size:15px;color:var(--cinza);text-align:right}
+@media(max-width:700px){.bairro{grid-template-columns:1fr}.bairro .perfil{text-align:left}}
+</style>
+<section class="band" id="portfolio"><div class="wrap">
+<p class="kicker rv">Onde estamos</p>
+<h2 class="h2 rv d1">Um portfólio para <b>cada perfil de cliente.</b></h2>
+<p class="lead rv d2">Do cliente que procura 600 m² no Itaim ao investidor que quer um studio pronto para alugar.</p>
+<div class="mapa" id="mapa"></div>
+</div></section>
+
+<style>
+.lanc{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100svh;background:var(--tinta);color:var(--areia)}
+.lanc.claro{background:var(--papel);color:var(--tinta)}
+.lanc.inv .foto{order:2}
+.lanc .foto{position:relative;overflow:hidden;min-height:60svh}
+.lanc .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lanc .txt{padding:clamp(56px,8vw,120px) clamp(24px,5vw,88px);display:flex;flex-direction:column;justify-content:center}
+.selo{align-self:flex-start;font-size:13px;font-weight:600;padding:6px 14px;background:var(--ouro2);color:var(--tinta);margin-bottom:26px}
+.lanc h2{font-size:clamp(40px,5.4vw,76px)}
+.end{color:#a89f94;font-size:15px;margin:14px 0 36px}
+.claro .end{color:var(--cinza)}
+.fatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #3a332b}
+.claro .fatos{border-color:var(--linha)}
+.fato{padding:18px 16px 18px 0;border-bottom:1px solid #3a332b}
+.claro .fato{border-color:var(--linha)}
+.fato small{display:block;font-size:13px;color:var(--ouro2)}
+.claro .fato small{color:var(--ouro)}
+.fato b{display:block;font-family:var(--h);font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin-top:2px}
+.pontos{list-style:none;padding:0;margin:32px 0 0}
+.pontos li{padding:9px 0 9px 30px;position:relative;color:#ddd4c8}
+.claro .pontos li{color:var(--tinta2)}
+.pontos li::before{content:"";position:absolute;left:0;top:21px;width:16px;height:1px;background:var(--ouro2)}
+@media(max-width:860px){.lanc{grid-template-columns:1fr;min-height:0}.lanc.inv .foto{order:0}}
+</style>
+<div id="lancamentos">
+<section class="lanc">
+<div class="foto"><img class="px" src="img/quaddra-jesuino.jpg" alt="Perspectiva do Quaddra Jesuíno" loading="lazy"></div>
+<div class="txt">
+<span class="selo rv">Pré-lançamento</span>
+<h2 class="rv d1">Quaddra <b>Jesuíno</b></h2>
+<p class="end rv d1">Rua Jesuíno Arruda, 520 · Itaim Bibi</p>
+<div class="fatos rv d2">
+<div class="fato"><small>Torre única</small><b>1 apto por andar</b></div>
+<div class="fato"><small>Suítes</small><b>4 suítes</b></div>
+<div class="fato"><small>Apartamentos</small><b>326 e 387 m²</b></div>
+<div class="fato"><small>Gardens e duplex</small><b>349 a 609 m²</b></div>
+</div>
+<ul class="pontos rv d3">
+<li>Produto off-market, de altíssima exclusividade</li>
+<li>Quadra de tênis de saibro oficial</li>
+<li>Book e tabela chegam primeiro para quem já cadastrou o cliente</li>
+</ul>
+</div>
+</section>
+<section class="lanc claro inv">
+<div class="foto"><img class="px" src="img/quaddra-lorena.jpg" alt="Perspectiva do Quaddra Lorena" loading="lazy"></div>
+<div class="txt">
+<span class="selo rv">Em obras · entrega 08/2028</span>
+<h2 class="rv d1">Quaddra <b>Lorena</b></h2>
+<p class="end rv d1">Alameda Lorena, 70 · Jardins</p>
+<div class="fatos rv d2">
+<div class="fato"><small>Terreno</small><b>5.414 m²</b></div>
+<div class="fato"><small>Residências</small><b>56 em 3 torres</b></div>
+<div class="fato"><small>Apartamentos</small><b>300 e 387 m²</b></div>
+<div class="fato"><small>Gardens e coberturas</small><b>467 a 713 m²</b></div>
+</div>
+<ul class="pontos rv d3">
+<li>O maior terreno dos Jardins</li>
+<li>Quadra de saibro e piscina coberta de 25 m</li>
+<li>Spa com crioterapia e academia Technogym</li>
+</ul>
+</div>
+</section>
+</div>
+
+<style>
+.camp-top{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
+.prazo{font-family:var(--h);font-size:clamp(22px,2.4vw,30px);font-weight:300;color:var(--ouro2);text-align:right}
+.prazo b{display:block;font-size:15px;font-family:'DM Sans';font-weight:500;color:#a89f94}
+.cbars{margin-top:72px;display:grid;gap:40px}
+.cb{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,140px);gap:24px;align-items:center}
+.cb h3{font-size:24px;font-weight:600}
+.cb h3 small{display:block;font-family:'DM Sans';font-weight:400;font-size:14px;color:#a89f94;letter-spacing:0;margin-top:4px}
+.trilho{position:relative;height:56px}
+.de,.por{position:absolute;left:0;height:100%;display:flex;align-items:center;padding:0 16px;font-size:15px;white-space:nowrap;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.in .de,.in .por{transform:none}
+.de{background:#2f2922;color:#a89f94;justify-content:flex-end}
+.por{background:var(--ouro2);color:var(--tinta);font-weight:600}
+.cb .off{font-family:var(--h);font-weight:300;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;color:var(--ouro2);text-align:right}
+.nota{font-size:14px;color:#a89f94;margin-top:48px;max-width:70ch}
+@media(max-width:760px){.cb{grid-template-columns:minmax(0,1fr) auto}.trilho{grid-column:1/-1;grid-row:2}.prazo{text-align:left}}
+</style>
+<section class="band dark" id="campanha"><div class="wrap">
+<div class="camp-top">
+<div><p class="kicker rv">Campanha de dezembro</p>
+<h2 class="h2 rv d1">Quatro unidades com m² até <b>30% abaixo da média.</b></h2></div>
+<p class="prazo rv d2"><b>Válida até</b>31 de dezembro</p>
+</div>
+<div class="cbars" id="cbars"></div>
+<p class="nota rv">Barra escura: m² médio do projeto. Barra dourada: m² da unidade promocional de cada produto. Unidade, condição e disponibilidade são confirmadas com o gerente no momento da proposta.</p>
+</div></section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:72px}
+.prod .im{overflow:hidden;aspect-ratio:4/3;background:var(--papel2)}
+.prod img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.prod:hover img{transform:scale(1.04)}
+.prod .cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.prod h3{font-size:clamp(26px,2.6vw,34px)}
+.prod h3 b{font-weight:700}
+.prod .st{font-size:13px;font-weight:600;color:var(--ouro);white-space:nowrap}
+.prod .local{font-size:15px;color:var(--cinza);margin:12px 0 0}
+.prod .mm{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:16px}
+.prod .mm span b{font-weight:600}
+.prod .arg{margin:12px 0 0;color:var(--tinta2)}
+.prod .pr{display:inline-block;margin-top:16px;font-size:15px;background:var(--tinta);color:var(--areia);padding:6px 14px}
+.prod .pr b{color:var(--ouro2)}
+@media(max-width:760px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="band" id="produtos"><div class="wrap">
+<p class="kicker rv">Prontos e em obras</p>
+<h2 class="h2 rv d1">Para o cliente que quer <b>morar já, ou quase.</b></h2>
+<p class="lead rv d2">Itaim, Jardins e Higienópolis, com uma unidade de campanha em cada um.</p>
+<div class="grid4" id="prods"></div>
+</div></section>
+
+<style>
+.inv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px}
+.iv .im{aspect-ratio:1/1;overflow:hidden;background:var(--tinta);position:relative}
+.iv img{width:100%;height:100%;object-fit:cover}
+.iv .m2{position:absolute;left:20px;bottom:16px;font-family:var(--h);font-weight:300;font-size:clamp(40px,4.4vw,60px);letter-spacing:-.05em;color:var(--areia);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.iv h3{font-size:26px;font-weight:600;margin-top:20px}
+.iv p{margin:8px 0 0;color:var(--cinza);font-size:16px}
+@media(max-width:760px){.inv3{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="investimento"><div class="wrap">
+<p class="kicker rv">Investimento e renda</p>
+<h2 class="h2 rv d1">Studios prontos para o <b>cliente investidor.</b></h2>
+<div class="inv3">
+<div class="iv rv"><div class="im"><img src="img/zip-brooklin.jpg" alt="Zip Brooklin" loading="lazy"><span class="m2">24–30 m²</span></div><h3>Zip Brooklin</h3><p>Eixo Berrini–Chucri Zaidan. Perfil renda e liquidez.</p></div>
+<div class="iv rv d1"><div class="im"><img src="img/camino.jpg" alt="Camino" loading="lazy"><span class="m2">30–45 m²</span></div><h3>Camino</h3><p>Studios com serviços de moradia, no Alto da Boa Vista.</p></div>
+<div class="iv rv d2"><div class="im"><span class="m2">25,85 m²</span></div><h3>Apê Jardim Sul</h3><p>Studio pronto perto do Shopping Jardim Sul, na Vila Andrade.</p></div>
+</div>
+</div></section>
+
+<style>
+.lojas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:start}
+.lojas .big{font-family:var(--h);font-weight:300;font-size:clamp(90px,13vw,180px);line-height:.9;letter-spacing:-.06em;color:var(--ouro2)}
+.lojas .big small{display:block;font-size:20px;letter-spacing:0;color:#c9c0b5;margin-top:16px;font-family:'DM Sans'}
+.ll{border-top:1px solid #3a332b}
+.ll div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid #3a332b}
+.ll span{color:#a89f94;font-size:15px;text-align:right}
+@media(max-width:860px){.lojas{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="lojas"><div class="wrap lojas">
+<div>
+<p class="kicker rv">Lojas Yuny</p>
+<p class="big rv d1">15<small>lojas em 9 empreendimentos</small></p>
+<p class="lead rv d2">Fachadas ativas para comércio e alimentação, nos mesmos endereços dos nossos residenciais. Condições com o seu gerente.</p>
+</div>
+<div class="ll rv d2" id="ll"></div>
+</div></section>
+
+<style>
+.com3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid var(--tinta)}
+.cm{padding:40px 32px 8px 0}
+.cm + .cm{padding-left:32px;border-left:1px solid var(--linha)}
+.cm strong{display:block;font-family:var(--h);font-weight:300;font-size:clamp(72px,9vw,128px);line-height:1;letter-spacing:-.06em}
+.cm.hi strong{color:var(--ouro)}
+.cm h3{font-size:22px;font-weight:600;margin-top:16px}
+.cm p{color:var(--cinza);margin:8px 0 0;font-size:16px}
+.ressalva{font-size:14px;color:var(--cinza);margin-top:40px}
+@media(max-width:760px){.com3{grid-template-columns:1fr}.cm + .cm{padding-left:0;border-left:0;border-top:1px solid var(--linha)}}
+</style>
+<section class="band" id="comissao"><div class="wrap">
+<p class="kicker rv">Comissão</p>
+<h2 class="h2 rv d1">Regras claras, e um dezembro <b>mais forte.</b></h2>
+<div class="com3">
+<div class="cm rv"><strong>4%</strong><h3>CRECI PJ, padrão</h3><p>3% para CRECI PF, em todo o portfólio.</p></div>
+<div class="cm hi rv d1"><strong>6%</strong><h3>CRECI PJ, em dezembro</h3><p>5% + 1% de prêmio quando a proposta fica dentro dos parâmetros. PF segue em 3%. Até 31/12, exceto Quaddra Jesuíno.</p></div>
+</div>
+<p class="ressalva rv">Lojas: condição sob consulta. Condições sujeitas à proposta aprovada. Confirme com o seu gerente antes de apresentar ao cliente.</p>
+</div></section>
+
+<style>
+.ger{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:72px}
+.ger-foto{aspect-ratio:3/4;overflow:hidden;background:var(--tinta)}
+.ger-foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.ger-txt h3{font-size:clamp(40px,5vw,68px);font-weight:300;letter-spacing:-.04em}
+.ger-txt h3 b{font-weight:700}
+.ger-txt p:not(.kicker){color:var(--cinza);font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin:20px 0 0}
+.zap{display:inline-flex;align-items:center;min-height:48px;margin-top:32px;padding:0 24px;background:var(--tinta);color:var(--areia);text-decoration:none;font-weight:500}
+.zap:hover{background:var(--ouro)}
+.ferr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:96px}
+@media(max-width:760px){.ger{grid-template-columns:1fr}.ger-foto{max-width:420px}}
+.fe{background:var(--papel);padding:32px 28px 36px;border-top:2px solid var(--ouro)}
+.fe h3{font-size:22px;font-weight:600}
+.fe p{margin:12px 0 0;color:var(--cinza);font-size:16px}
+.portal{margin-top:40px;font-size:15px;color:var(--cinza)}
+.portal b{color:var(--tinta);font-weight:600}
+.jorn{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:64px;padding-top:44px}
+.jorn::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--linha)}
+.linha{position:absolute;left:0;right:0;top:9px;height:1px;background:var(--ouro);transform-origin:left;transform:scaleX(0);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.jorn.in .linha{transform:none}
+.pa{position:relative}
+.pa::before{content:"";position:absolute;top:-41px;left:0;width:13px;height:13px;border-radius:50%;background:var(--papel2);border:2px solid var(--ouro)}
+.pa h3{font-size:22px;font-weight:600}
+.pa p{margin:8px 0 0;color:var(--cinza);font-size:16px}
+@media(max-width:900px){.ferr{grid-template-columns:1fr}.jorn{grid-template-columns:1fr;padding:0 0 0 40px;gap:32px}.jorn::before,.linha{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}.linha{transform-origin:top;transform:scaleY(0)}.pa::before{left:-40px;top:6px}}
+@media(max-width:520px){.ferr{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="parceria"><div class="wrap">
+<p class="kicker rv">Como trabalhamos juntos</p>
+<h2 class="h2 rv d1">Tudo o que o corretor precisa, <b>em um só lugar.</b></h2>
+<div class="ger">
+<div class="ger-foto rv"><img src="img/ricardo.jpg" alt="Ricardo Oliveira" loading="lazy"></div>
+<div class="ger-txt">
+<p class="kicker rv">Seu gerente dedicado</p>
+<h3 class="rv d1">Ricardo <b>Oliveira</b></h3>
+<p class="rv d2">Gerente de Parcerias Yuny. Atende a imobiliária em todos os produtos, do treinamento à visita, da proposta ao contrato assinado.</p>
+<a class="zap rv d3" href="https://wa.me/5511953181448">WhatsApp (11) 95318-1448</a>
+</div>
+</div>
+<div class="ferr">
+<div class="fe rv"><h3>Portal do Corretor</h3><p>Tabelas do mês, books, plantas, vídeos e tour. Modo cliente e resumo pronto para mandar no WhatsApp.</p></div>
+<div class="fe rv d1"><h3>Treinamentos</h3><p>Semanais nos stands e, com agenda, aqui na imobiliária.</p></div>
+<div class="fe rv d2"><h3>@yuny_parcerias</h3><p>Campanhas, tabelas e lançamentos em primeira mão no Instagram.</p></div>
+</div>
+<p class="portal rv">Portal do Ricardo: <a href="https://produtosyuny.github.io/portalparcerias/#g-ricardo"><b>produtosyuny.github.io/portalparcerias/#g-ricardo</b></a> · Também estamos no Órulo</p>
+
+<h2 class="h2 rv" style="margin-top:120px">O gerente acompanha <b>da visita ao contrato.</b></h2>
+<div class="jorn rv" id="jorn"><span class="linha"></span>
+<div class="pa"><h3>Cadastro</h3><p>O corretor entra no portal pelo QR ou pelo link do Ricardo.</p></div>
+<div class="pa"><h3>Treinamento</h3><p>No stand ou na imobiliária.</p></div>
+<div class="pa"><h3>Visita</h3><p>Agendada e acompanhada pelo gerente.</p></div>
+<div class="pa"><h3>Proposta</h3><p>Retirada e negociada junto com a Yuny.</p></div>
+<div class="pa"><h3>Contrato</h3><p>Fechamento e comissão.</p></div>
+</div>
+</div></section>
+
+<style>
+.comb{margin-top:64px;border-top:1px solid var(--tinta)}
+.cb2{display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,160px);gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.ck{width:32px;height:32px;border:1.5px solid var(--ouro);display:grid;place-items:center;color:transparent;font-size:18px;transition:background .3s}
+.cb2.ok .ck{background:var(--ouro);color:var(--papel)}
+.cb2.ok h3{text-decoration:line-through;text-decoration-color:var(--ouro)}
+.cb2 h3{font-size:clamp(20px,2vw,26px);font-weight:600}
+.cb2 p{margin:0;color:var(--cinza)}
+.cb2 .qd{text-align:right;font-weight:600;color:var(--ouro)}
+.cb2:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+@media(max-width:760px){.cb2{grid-template-columns:44px minmax(0,1fr)}.cb2 p,.cb2 .qd{grid-column:2;text-align:left}}
+</style>
+<section class="band" id="proximos"><div class="wrap">
+<p class="kicker rv">Próximos passos</p>
+<h2 class="h2 rv d1">Saindo daqui com <b>quatro combinados.</b></h2>
+<p class="lead rv d2">Toque em cada um para marcar como fechado.</p>
+<div class="comb" id="comb"></div>
+</div></section>
+
+<style>
+.fim{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--areia);overflow:hidden;background:var(--tinta)}
+.fim > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.55),rgba(14,12,10,.9))}
+.fim .wrap{position:relative;z-index:1;width:100%;padding-bottom:88px}
+.fim h2{font-size:clamp(44px,7vw,100px);max-width:12ch}
+.fim-top{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
+.qr{display:grid;grid-template-columns:auto;justify-items:start;gap:4px;background:var(--areia);color:var(--tinta);padding:20px;text-decoration:none}
+.qr #qr{display:block;width:clamp(160px,15vw,210px);aspect-ratio:1;margin-bottom:12px}
+.qr #qr svg{width:100%;height:100%;display:block}
+.qr b{font-family:var(--h);font-size:18px;font-weight:700}
+.qr small{font-size:14px;color:var(--cinza);max-width:24ch}
+.qr .url{font-size:12px;color:var(--ouro)}
+.mini{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 25%;margin-bottom:14px}
+.ctt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:72px;border-top:1px solid rgba(245,240,235,.25);padding-top:32px}
+.ctt h3{font-size:22px;font-weight:600}
+.ctt p{margin:6px 0 0;color:#c9c0b5;font-size:16px}
+.ctt a{color:var(--ouro2);text-decoration:none}
+@media(max-width:760px){.ctt{grid-template-columns:1fr}}
+</style>
+<section class="fim" id="contato">
+<img class="px" src="img/quaddra-lorena.jpg" alt="" loading="lazy">
+<div class="wrap">
+<p class="kicker rv"><img src="img/yuny-branco.png" alt="Yuny" style="height:22px;width:auto"> Parcerias</p>
+<div class="fim-top">
+<h2 class="rv d1">Na Yuny, parceria <b>é o projeto.</b></h2>
+<a class="qr rv d2" href="https://produtosyuny.github.io/portalparcerias/#g-ricardo"><span id="qr" role="img" aria-label="QR code do Portal do Corretor, link do Ricardo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#1a1612" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg></span><b>Aponte a câmera</b><small>e cadastre-se no Portal do Corretor, já com o Ricardo como seu gerente</small></a>
+</div>
+<div class="ctt">
+<div class="rv"><img class="mini" src="img/ricardo.jpg" alt=""><h3>Ricardo Oliveira</h3><p>Gerente de Parcerias</p><p><a href="https://wa.me/5511953181448">(11) 95318-1448</a></p></div>
+<div class="rv d1"><h3>Rogerio Castro</h3><p>Superintendente de Parcerias</p><p><a href="https://wa.me/5511989569314">(11) 98956-9314</a></p></div>
+<div class="rv d1"><h3>Instagram</h3><p>Campanhas e lançamentos</p><p><a href="https://www.instagram.com/yuny_parcerias/">@yuny_parcerias</a></p></div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* Nome da imobiliária: troque aqui antes de apresentar */
+const IMOB="imobiliária parceira";
+$('#imob').textContent=IMOB;
+
+const MAPA=[
+ ["Itaim Bibi",["Quaddra Jesuíno","155 Jerônimo","177 Jerônimo"],"Alto padrão"],
+ ["Jardins",["Quaddra Lorena","Esquina Jardyn"],"Alto padrão e família"],
+ ["Higienópolis",["Uapé"],"Família"],
+ ["Brooklin",["Zip Brooklin"],"Investimento"],
+ ["Alto da Boa Vista",["Camino"],"Investimento"],
+ ["Vila Andrade",["Apê Jardim Sul"],"Investimento"]];
+$('#mapa').innerHTML=MAPA.map(([b,p,f],i)=>`<div class="bairro rv d${i%4}"><h3>${b}</h3><div class="p">${p.map(x=>`<span>${x}</span>`).join('')}</div><div class="perfil">${f}</div></div>`).join('');
+
+const CAMP=[["177 Jerônimo","Itaim Bibi",44000,31000],["155 Jerônimo","Itaim Bibi",41000,30000],["Esquina Jardyn","Jardins",35000,28000],["Uapé","Higienópolis",29000,22000]];
+const fmt=v=>"R$ "+v.toLocaleString('pt-BR')+"/m²";
+$('#cbars').innerHTML=CAMP.map(([n,b,de,por])=>`<div class="cb rv"><h3>${n}<small>${b}</small></h3>
+<div class="trilho"><div class="de" style="width:${Math.max(de/44000*100,28)}%">${fmt(de)}</div><div class="por" style="width:${Math.max(por/44000*100,28)}%">${fmt(por)}</div></div>
+<div class="off">−${Math.round((1-por/de)*100)}%</div></div>`).join('');
+
+const PRODS=[
+ ["155","155 <b>Jerônimo</b>","Pronto","Rua Jerônimo da Veiga, 155 · Itaim Bibi",["73 a 90 m²","134 e 137 m² pé-direito duplo","coberturas 209 a 340 m²"],"Pé-direito duplo no coração do Itaim e piscina coberta aquecida com raia de 25 m.","30.000","155-jeronimo"],
+ ["177","177 <b>Jerônimo</b>","Em obras","Rua Jerônimo da Veiga, 177 · Itaim Bibi",["64 a 182 m²","1 a 3 suítes","garden, duplex e penthouse"],"O novo ícone do Itaim, na rua do futuro boulevard gastronômico do bairro.","31.000","177-jeronimo"],
+ ["esq","Esquina <b>Jardyn</b>","Pronto","Alameda Franca, 1.166 · Jardins",["70 m² · 2 dorms.","91 e 132 m² · 3 dorms."],"A três quadras da Oscar Freire, com dois rooftops de lazer e academia Technogym.","28.000","esquina-jardyn"],
+ ["uape","<b>Uapé</b>","Pronto","Rua Pará, 210 · Higienópolis",["167 a 207 m² · 3 suítes","studios 25 a 51 m²"],"Torre única com arquitetura Aflalo/Gasperini, no tradicional Higienópolis.","22.000","uape"]];
+$('#prods').innerHTML=PRODS.map(([,n,st,end,mm,arg,pr,img],i)=>`<article class="prod rv d${i%2}">
+<div class="im"><img src="img/${img}.jpg" alt="" loading="lazy"></div>
+<div class="cab"><h3>${n}</h3><span class="st">${st}</span></div>
+<p class="local">${end}</p>
+<div class="mm">${mm.map(x=>`<span>${x}</span>`).join('')}</div>
+<p class="arg">${arg}</p>
+<span class="pr">Unidade da campanha: <b>R$ ${pr}/m²</b></span></article>`).join('');
+
+const LOJAS=[["Quaddra Lorena · Jardins","2 lojas · 352 a 1.097 m²"],["155 e 177 Jerônimo · Itaim","4 lojas · 54 a 485 m²"],["Esquina Jardyn, Uapé e Organy","3 lojas · 387 a 571 m²"],["Camino · Alto da Boa Vista","2 lojas · 95 e 950 m²"],["Apê Vila Ema e Uwin Brooklin","4 lojas · 75 a 115 m²"]];
+$('#ll').innerHTML=LOJAS.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const COMB=[["Time cadastrado no portal","Link do Ricardo enviado no grupo da imobiliária","Hoje"],["Clientes para a campanha","Um cliente por corretor para as quatro unidades de dezembro","Até 31/12"],["Lista de interesse do Jesuíno","Clientes que procuram acima de 300 m² no Itaim","Esta semana"],["Treinamento no stand do Jesuíno","Apresentação do Quaddra Jesuíno para o time, no stand","A combinar"]];
+$('#comb').innerHTML=COMB.map(([a,b,c],i)=>`<div class="cb2 rv d${i}" role="button" tabindex="0" aria-pressed="false"><span class="ck">✓</span><h3>${a}</h3><p>${b}</p><span class="qd">${c}</span></div>`).join('');
+document.querySelectorAll('.cb2').forEach(el=>{const t=()=>{el.classList.toggle('ok');el.setAttribute('aria-pressed',el.classList.contains('ok'))};el.addEventListener('click',t);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();t()}})});
+
+/* Aparecer ao rolar */
+const ioRv=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');ioRv.unobserve(el);
+  el.querySelectorAll?.('[data-n]').forEach(contar);
+  if(el.matches('[data-n]'))contar(el);}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>ioRv.observe(el));
+const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function contar(el){const fim=+el.dataset.n;if(reduz){el.textContent=fim;return}const t0=performance.now();const passo=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(fim*(1-(1-p)**3));if(p<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+
+/* Menu, barra de progresso e parallax */
+const nav=$('#nav'),bar=$('#bar'),heroImg=$('#heroimg');
+const secoes=[...document.querySelectorAll('#links a')].map(a=>[a,document.querySelector(a.getAttribute('href'))]);
+let pend=false;
+function rolar(){pend=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('solid',y>innerHeight*.7);bar.style.width=(h>0?y/h*100:0)+'%';
+  if(!reduz){if(y<innerHeight)heroImg.style.transform=`translate3d(0,${y*.25}px,0)`;}
+  let atual=null;secoes.forEach(([a,s])=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)atual=a});
+  secoes.forEach(([a])=>a.classList.toggle('on',a===atual));}
+addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(rolar)}},{passive:true});rolar();
+
+/* Modo apresentação: setas, PageDown e espaço vão de seção em seção */
+const paradas=['#inicio','#yuny','#portfolio','#lancamentos > section:nth-child(1)','#lancamentos > section:nth-child(2)','#campanha','#produtos','#investimento','#lojas','#comissao','#parceria','#proximos','#contato'].map(s=>document.querySelector(s));
+addEventListener('keydown',e=>{if(e.target.closest('.cb2'))return;
+  const fw=['ArrowDown','ArrowRight','PageDown',' '].includes(e.key),bk=['ArrowUp','ArrowLeft','PageUp'].includes(e.key);if(!fw&&!bk)return;
+  e.preventDefault();const tops=paradas.map(s=>s.getBoundingClientRect().top);
+  let i=fw?tops.findIndex(t=>t>8):tops.map((t,k)=>[t,k]).filter(([t])=>t<-8).pop()?.[1];
+  if(i==null||i<0)return;paradas[i].scrollIntoView({behavior:reduz?'auto':'smooth'});});
+}
+</script>
+</body>
+</html>
