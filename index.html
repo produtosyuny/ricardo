@@ -144,7 +144,11 @@ nav.top.solid .logo span{color:var(--ouro)}
 .bairro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--linha);align-items:baseline}
 .bairro h3{font-size:clamp(22px,2.4vw,30px);font-weight:500}
 .bairro .p{display:flex;flex-wrap:wrap;gap:8px}
-.bairro .p span{font-size:15px;padding:6px 14px;border:1px solid var(--linha);background:#fbf9f6}
+.bairro .p a{font-size:15px;padding:8px 14px;border:1px solid var(--linha);background:#fbf9f6;color:var(--tinta);text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.bairro .p a::after{content:" ↗";color:var(--ouro);font-size:13px}
+.bairro .p a:hover{background:var(--tinta);color:var(--areia);border-color:var(--tinta)}
+.bairro .p a:hover::after{color:var(--ouro2)}
+.bairro .p a:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
 .bairro .perfil{font-size:15px;color:var(--cinza);text-align:right}
 @media(max-width:700px){.bairro{grid-template-columns:1fr}.bairro .perfil{text-align:left}}
 </style>
@@ -262,6 +266,14 @@ nav.top.solid .logo span{color:var(--ouro)}
 .prod .arg{margin:12px 0 0;color:var(--tinta2)}
 .prod .pr{display:inline-block;margin-top:16px;font-size:15px;background:var(--tinta);color:var(--areia);padding:6px 14px}
 .prod .pr b{color:var(--ouro2)}
+a.prod{display:block;color:inherit;text-decoration:none}
+.prod .pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.prod .pe .pr{margin:0}
+.vp{font-size:14px;font-weight:600;color:var(--ouro);white-space:nowrap}
+.vp::after{content:" →";transition:margin .3s}
+a.prod:hover .vp::after{margin-left:6px}
+a.prod:hover h3{color:var(--ouro)}
+a.prod:focus-visible{outline:2px solid var(--ouro);outline-offset:6px}
 @media(max-width:760px){.grid4{grid-template-columns:1fr}}
 </style>
 <section class="band" id="produtos"><div class="wrap">
@@ -455,7 +467,8 @@ const MAPA=[
  ["Brooklin",["Zip Brooklin"],"Investimento"],
  ["Alto da Boa Vista",["Camino"],"Investimento"],
  ["Vila Andrade",["Apê Jardim Sul"],"Investimento"]];
-$('#mapa').innerHTML=MAPA.map(([b,p,f],i)=>`<div class="bairro rv d${i%4}"><h3>${b}</h3><div class="p">${p.map(x=>`<span>${x}</span>`).join('')}</div><div class="perfil">${f}</div></div>`).join('');
+const PORTAL_ID={"Quaddra Jesuíno":"quaddra-jesuino","155 Jerônimo":"155-jeronimo","177 Jerônimo":"177-jeronimo","Quaddra Lorena":"quaddra-lorena","Esquina Jardyn":"esquina-jardyn","Uapé":"uape","Zip Brooklin":"zip-brooklin","Camino":"camino","Apê Jardim Sul":"ape-jardim-sul"};
+$('#mapa').innerHTML=MAPA.map(([b,p,f],i)=>`<div class="bairro rv d${i%4}"><h3>${b}</h3><div class="p">${p.map(x=>`<a href="https://produtosyuny.github.io/portalparcerias/#e-${PORTAL_ID[x]}" target="_blank" rel="noopener">${x}</a>`).join('')}</div><div class="perfil">${f}</div></div>`).join('');
 
 const CAMP=[["177 Jerônimo","Itaim Bibi",44000,31000],["155 Jerônimo","Itaim Bibi",41000,30000],["Esquina Jardyn","Jardins",35000,28000],["Uapé","Higienópolis",29000,22000]];
 const fmt=v=>"R$ "+v.toLocaleString('pt-BR')+"/m²";
@@ -464,17 +477,17 @@ $('#cbars').innerHTML=CAMP.map(([n,b,de,por])=>`<div class="cb rv"><h3>${n}<smal
 <div class="off">−${Math.round((1-por/de)*100)}%</div></div>`).join('');
 
 const PRODS=[
- ["155","155 <b>Jerônimo</b>","Pronto","Rua Jerônimo da Veiga, 155 · Itaim Bibi",["73 a 90 m²","134 e 137 m² pé-direito duplo","coberturas 209 a 340 m²"],"Pé-direito duplo no coração do Itaim e piscina coberta aquecida com raia de 25 m.","30.000","155-jeronimo"],
- ["177","177 <b>Jerônimo</b>","Em obras","Rua Jerônimo da Veiga, 177 · Itaim Bibi",["64 a 182 m²","1 a 3 suítes","garden, duplex e penthouse"],"O novo ícone do Itaim, na rua do futuro boulevard gastronômico do bairro.","31.000","177-jeronimo"],
- ["esq","Esquina <b>Jardyn</b>","Pronto","Alameda Franca, 1.166 · Jardins",["70 m² · 2 dorms.","91 e 132 m² · 3 dorms."],"A três quadras da Oscar Freire, com dois rooftops de lazer e academia Technogym.","28.000","esquina-jardyn"],
+ ["155-jeronimo","155 <b>Jerônimo</b>","Pronto","Rua Jerônimo da Veiga, 155 · Itaim Bibi",["73 a 90 m²","134 e 137 m² pé-direito duplo","coberturas 209 a 340 m²"],"Pé-direito duplo no coração do Itaim e piscina coberta aquecida com raia de 25 m.","30.000","155-jeronimo"],
+ ["177-jeronimo","177 <b>Jerônimo</b>","Em obras","Rua Jerônimo da Veiga, 177 · Itaim Bibi",["64 a 182 m²","1 a 3 suítes","garden, duplex e penthouse"],"O novo ícone do Itaim, na rua do futuro boulevard gastronômico do bairro.","31.000","177-jeronimo"],
+ ["esquina-jardyn","Esquina <b>Jardyn</b>","Pronto","Alameda Franca, 1.166 · Jardins",["70 m² · 2 dorms.","91 e 132 m² · 3 dorms."],"A três quadras da Oscar Freire, com dois rooftops de lazer e academia Technogym.","28.000","esquina-jardyn"],
  ["uape","<b>Uapé</b>","Pronto","Rua Pará, 210 · Higienópolis",["167 a 207 m² · 3 suítes","studios 25 a 51 m²"],"Torre única com arquitetura Aflalo/Gasperini, no tradicional Higienópolis.","22.000","uape"]];
-$('#prods').innerHTML=PRODS.map(([,n,st,end,mm,arg,pr,img],i)=>`<article class="prod rv d${i%2}">
+$('#prods').innerHTML=PRODS.map(([id,n,st,end,mm,arg,pr,img],i)=>`<a class="prod rv d${i%2}" href="https://produtosyuny.github.io/portalparcerias/#e-${id}" target="_blank" rel="noopener">
 <div class="im"><img src="img/${img}.jpg" alt="" loading="lazy"></div>
 <div class="cab"><h3>${n}</h3><span class="st">${st}</span></div>
 <p class="local">${end}</p>
 <div class="mm">${mm.map(x=>`<span>${x}</span>`).join('')}</div>
 <p class="arg">${arg}</p>
-<span class="pr">Unidade da campanha: <b>R$ ${pr}/m²</b></span></article>`).join('');
+<div class="pe"><span class="pr">Unidade da campanha: <b>R$ ${pr}/m²</b></span><span class="vp">Ver no portal</span></div></a>`).join('');
 
 const LOJAS=[["Quaddra Lorena · Jardins","2 lojas · 352 a 1.097 m²"],["155 e 177 Jerônimo · Itaim","4 lojas · 54 a 485 m²"],["Esquina Jardyn, Uapé e Organy","3 lojas · 387 a 571 m²"],["Camino · Alto da Boa Vista","2 lojas · 95 e 950 m²"],["Apê Vila Ema e Uwin Brooklin","4 lojas · 75 a 115 m²"]];
 $('#ll').innerHTML=LOJAS.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
